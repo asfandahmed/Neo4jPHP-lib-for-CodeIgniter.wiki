@@ -9,6 +9,11 @@
 * call neo4j library like this: `$this->load->library('neo');`
 
 ### Set up the client
-`$this->client = new Client('server-url', server-port);`
+* open the neo library file and set the client in constructor
 
+`$this->client = new Client('server-url', server-port);`  
 `$this->client->getTransport()->setAuth('user', 'password');`
+
+### Execute cypher
+`$cypher = "match(n) return n limit 25";`  
+`$this->neo->execute_query($cypher);`
